@@ -921,7 +921,7 @@ boilerplate:
 
     <a name="attendance"></a>
     <h3>Attendance Policy</h3>
-    You may miss up to four class meetings without giving a reason. Please tell me before you miss class, or as soon as you can afterward, so that we can plan how you will catch up on what you missed. Each absence after the fourth lowers your final grade by one full letter. Arriving late to class counts as half of an absence.
+    You may miss up to four class meetings without giving a reason. Please tell me before you miss class, or as soon as you can afterward, so that we can plan how you will catch up on what you missed. Each absence after the fourth lowers your final grade by one full letter. Arriving late to class counts as half of an absence. Attendance is also recorded as its own column in the Canvas gradebook.
     
     
     
@@ -1024,7 +1024,9 @@ boilerplate:
     {% assign late_period = page.info.late_penalty_period | default: "day" %}
     <a name="latework"></a>
     <h3>Late Work Policy</h3>
-    In the absence of <a href="#accommodations">accommodations</a> arranged in advance with the instructor or college, all assignments are due at 11:59 PM Eastern Time on the date(s) stated on the schedule.  Late work loses {{ late_penalty }}% of the assignment's points for each {{ late_period }} it is late.  {% if page.info.deliverable_lock_days %}Each assignment closes {{ page.info.deliverable_lock_days }} days after its due date, or on the last day of class if that comes first.{% else %}Each assignment closes on the last day of class.{% endif %}  Canvas shows this closing date as the assignment's "Available until" date.  Under no circumstances can an assignment be accepted for credit after it closes.  If a student adds the course late, deliverables due prior to or on the day of that student's registration will be due twice the number of days following the first day of the semester that they registered (for example, a student who registers on the third day of the semester shall receive six days to submit assignments from the first three days, and then the remainder of this policy takes effect for those and for all other deliverables).  Under no circumstances (including accommodations) can late work be accepted after the final class meeting, nor during final exams week, nor after the exam.
+    All assignments are due at 11:59 PM Eastern Time on the date(s) stated on the schedule.  If you have an approved <a href="#accommodations">accommodation</a> for extra time, it moves your due date, and the late penalty counts from that new date.  Late work loses {{ late_penalty }}% of the assignment's points for each {{ late_period }} it is late.  {% if page.info.deliverable_lock_days %}Each assignment closes {{ page.info.deliverable_lock_days }} days after its original due date, or on the last day of class if that comes first.{% else %}Each assignment closes on the last day of class.{% endif %}  Accommodations do not move this closing date.  Canvas shows the closing date as the assignment's "Available until" date.  If you add the course late, work that was due on or before the day you registered is due later: you get twice as many days as had passed when you registered, counted from the first day of the semester.  For example, if you register on the third day of the semester, that work is due on the sixth day.  After that, this policy applies as usual.  Under no circumstances, including accommodations, can work be accepted for credit after an assignment closes, after the final class meeting, during final exams week, or after the exam.
+    <br /><br />
+    Turning work in on time also counts on its own.  On-Time Submissions is a grade category worth 10% of your final grade.  Each assignment you turn in late takes 1 percentage point off that category, so ten late assignments use it up.  This is separate from the {{ late_penalty }}% per {{ late_period }} that a late assignment loses on its own grade.
 
 
 
