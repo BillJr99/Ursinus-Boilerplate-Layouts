@@ -948,6 +948,34 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     {% comment %} The rubric is five columns of prose; tb-full breaks it out of the
     prose measure to the full band, the same escape hatch a wide Markdown table uses
     with {: .tb-full}. {% endcomment %}
+    {% comment %} A first draft has its own short rubric: a few rows scored 1, 2 or 3, each worth the
+    same. info.first_draft.rubric holds the rows (description, one, two, three). The final rubric
+    below carries a row for how the student used the first-draft feedback. {% endcomment %}
+    {% if page.info.first_draft.rubric %}
+    <h1>First Draft Rubric</h1>
+    {% if page.info.first_draft.description %}<p>{{ page.info.first_draft.description }}</p>{% endif %}
+    <table class="tb-full">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in page.info.first_draft.rubric %}
+      <tr>
+        <td>{{item.description}}</td>
+        <td>{{item.one}}</td>
+        <td>{{item.two}}</td>
+        <td>{{item.three}}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    </table>
+    {% endif %}
+
     {% if page.info.rubric %}
     <h1>Assignment Rubric</h1>
     <table class="tb-full">

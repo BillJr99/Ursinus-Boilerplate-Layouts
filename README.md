@@ -157,3 +157,33 @@ and keeps the boxes intact.
 Widths are layout-level front matter in `textbook.html`: `contentwidth` (the band, default
 `1000px`), `textmeasure` (the prose column, `680px`), `railwidth`, `railgap`, `raildrop` (the width
 below which the margin rail collapses) and `tocfloat` (the width above which the contents float).
+
+## First-draft rubrics
+
+An assignment page can carry a short rubric for its first draft beside the final one. The first draft is scored 1, 2 or 3 in
+a few categories that all count the same, so a draft with N categories is worth 3 times N points:
+
+```yaml
+info:
+  rubric:                      # the final draft, as always
+    - weight: 20
+      description: Use of first-draft feedback
+      preemerging: ...
+      beginning: ...
+      progressing: ...
+      proficient: ...
+  first_draft:
+    description: "Optional sentence shown above the table."
+    rubric:
+      - description: Thesis
+        one: "No thesis yet."
+        two: "A thesis that needs sharpening."
+        three: "A clear, arguable thesis."
+```
+
+The layout prints a "First Draft Rubric" table before the final rubric. Give the final rubric a row for how the student used the
+first-draft feedback and reflected on it. In the syllabus, add a "First Draft Due" deliverable with `rubricpath` set to the same
+page and `rubricsection: first_draft`; the Canvas scripts in Ursinus-Boilerplate-Code (`ursinus_canvas.py`,
+`ursinus_canvas_update_rubrics.py`, `canvas_sync_rubrics.py` and the inline-changes script) then build its rubric as its own
+Canvas assignment with the 1, 2, 3 scale. Not every assignment needs a first draft: use one for essays, project proposals and
+final submissions, literature reviews and reports, programming assignments and large labs.
