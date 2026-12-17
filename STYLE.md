@@ -14,7 +14,7 @@ One format for every course parent, so pages look and behave the same from cours
 
 ## Writing
 
-Write the way you would explain the work to a student standing next to you: plain words, short sentences, the step before the background. Decks read as slides the instructor can walk through, with what students discuss and what they do on each slide. Assignments and labs start with heavy scaffolding (steps, starter code, worked examples) and fade it as the term goes on.
+Write the way you would explain the work to a student standing next to you: plain words, short sentences, and the step before the background. Decks read as slides the instructor can walk through, with what students discuss and what they do on each slide. Assignments and labs start with heavy scaffolding (steps, starter code, worked examples) and fade it as the term goes on.
 
 ## Converting an older page
 
