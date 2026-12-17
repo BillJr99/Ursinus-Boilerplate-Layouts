@@ -919,10 +919,9 @@ boilerplate:
     
 
 
-    {% if page.info.attendance %}
-    <h3>Attendance Policy</h3>    
-    {{ page.info.attendance }}
-    {% endif %}
+    <a name="attendance"></a>
+    <h3>Attendance Policy</h3>
+    You may miss up to four class meetings without giving a reason. Please tell me before you miss class, or as soon as you can afterward, so that we can plan how you will catch up on what you missed. Each absence after the fourth lowers your final grade by one full letter. Arriving late to class counts as half of an absence.
     
     
     
@@ -1004,14 +1003,38 @@ boilerplate:
     <br /><br />
     If the work you submit appears to be copied from previous work or the collaboration policy has been violated in any way (including working with more collaborators or "buddies" than the course deliverable specifies) according to the College <a href="{{layout.boilerplate.links.academichonesty}}">Academic Honesty</a> policy, regardless of intent, then it may be an academic dishonesty case, and it will be referred to the Office of the Provost.  I am required to make this report in every occurrence, so it is best to speak with me first if there are any questions about the policy or expectations.  You should feel free to have these conversations with me anytime prior to making your submission without fear of penalty.
     
-    Finally, except as specified in this collaboration policy, it is expected that your work is your original work.  You must cite any collaborations or references that you use, including consultation with or work generated through the use of generative AI systems.  You may have a friend or relative with computing experience, but they should not do your assignments, labs, etc., for you.  Similarly, generative AI systems should not do your work for you.  In general, consultation with AI systems should be treated as assistance from a classmate per the table above, and should be cited with both the prompt and the response.  Should a question arise as to the level of support given by AI or an outside source that is fully cited by the student in the submission, the student will be invited to resubmit that work without such resources without constituting an academic integrity violation.
-    
-    
-    
-    {% if page.info.flexible_submission_policy %}
-    <h3>Flexible Submission Policy</h3>
-    {{ page.info.flexible_submission_policy }}
-    {% endif %}
+    Finally, except as specified in this collaboration policy, it is expected that your work is your original work.  You must cite any collaborations or references that you use, including consultation with or work generated through the use of generative AI systems (see the <a href="#ai">Generative AI Policy</a> below).  You may have a friend or relative with computing experience, but they should not do your assignments, labs, etc., for you.
+
+
+
+    <a name="ai"></a>
+    <h3>Generative AI Policy</h3>
+    Treat a generative AI tool the way you would treat a classmate: you may discuss ideas and concepts with it, but it should not do your work for you. The collaboration table above applies to AI tools exactly as it applies to classmates. Whenever you use an AI tool, cite it in your submission and include both the prompts you gave it and the responses it returned. Some assignments allow more use of AI, for example an assignment about using AI; when one does, its assignment page says so. If a question comes up about how much an AI tool or another source helped with work that you cited fully, I will invite you to redo that work without that help, and this will not count as an academic integrity violation.
+
+
+
+    {% comment %} One late-work policy for every course (card course-parents-1217).
+    The numbers come from the syllabus front matter: info.late_penalty_per_period,
+    info.late_penalty_period and info.deliverable_lock_days. An assignment closes
+    deliverable_lock_days after its due date, or on the last class day if that is
+    earlier; with no deliverable_lock_days it closes on the last class day. The
+    Ursinus Canvas scripts set each assignment's lock_at by the same rule.
+    {% endcomment %}
+    {% assign late_penalty = page.info.late_penalty_per_period | default: 10 %}
+    {% assign late_period = page.info.late_penalty_period | default: "day" %}
+    <a name="latework"></a>
+    <h3>Late Work Policy</h3>
+    In the absence of <a href="#accommodations">accommodations</a> arranged in advance with the instructor or college, all assignments are due at 11:59 PM Eastern Time on the date(s) stated on the schedule.  Late work loses {{ late_penalty }}% of the assignment's points for each {{ late_period }} it is late.  {% if page.info.deliverable_lock_days %}Each assignment closes {{ page.info.deliverable_lock_days }} days after its due date, or on the last day of class if that comes first.{% else %}Each assignment closes on the last day of class.{% endif %}  Canvas shows this closing date as the assignment's "Available until" date.  Under no circumstances can an assignment be accepted for credit after it closes.  If a student adds the course late, deliverables due prior to or on the day of that student's registration will be due twice the number of days following the first day of the semester that they registered (for example, a student who registers on the third day of the semester shall receive six days to submit assignments from the first three days, and then the remainder of this policy takes effect for those and for all other deliverables).  Under no circumstances (including accommodations) can late work be accepted after the final class meeting, nor during final exams week, nor after the exam.
+
+
+
+    <a name="drafts"></a>
+    <h3>First Drafts and Revision</h3>
+    Larger pieces of work have a first draft due before the final version: programming assignments, essays, project proposals and final project submissions, literature reviews and reports, and large labs.  The schedule lists both due dates, and the late work policy above applies to each of them.
+    <br /><br />
+    A first draft is graded on a short rubric of a few categories.  I score each category 1 (Beginning), 2 (Progressing) or 3 (Proficient for a first draft), so a first draft with N categories is worth 3 &times; N points.  The point of the first draft is feedback: I return comments on it so that you can use them in your final version.
+    <br /><br />
+    The rubric for every final draft that follows a first draft includes an item on revision.  Along with your final draft, submit a short reflection that names the feedback you received, what you learned from your first draft, and what you changed in response.  That item is graded on how well you reflected on your first draft and how fully you carried that reflection into your revisions.
     
     
     {% if layout.boilerplate.submission_deadline_values %}
