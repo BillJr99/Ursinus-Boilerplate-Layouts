@@ -25,10 +25,19 @@ googlerecaptchakey: 6Le01roZAAAAABgEjsfg7AJ0rtq3J172O7FXTS8s
 <link type="text/css" rel="stylesheet" href="{{site.baseurl}}/assets/css/shCoreDefault.css"/>
 <script type="text/javascript">SyntaxHighlighter.all();</script>
 <!--Syntax highlighting in Javascript!-->
-<!--reCAPTCHA-->
-<script src="https://www.google.com/recaptcha/api.js"></script>
-<!--reCAPTCHA-->
- 
+{% assign destination = layout.formprocessor | default: "" | strip %}
+{% if destination != "" %}
+<script>
+function enableSubmit() {
+    document.getElementById("quiz-submit").disabled = false;
+}
+function disableSubmit() {
+    document.getElementById("quiz-submit").disabled = true;
+}
+</script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endif %}
+
 <div id="main" role="main">
   <div class="archive">
     <h1 class="page__title">{{ page.title }}</h1>   
@@ -38,8 +47,10 @@ googlerecaptchakey: 6Le01roZAAAAABgEjsfg7AJ0rtq3J172O7FXTS8s
     
     <h2>{{ page.info.quizname }}{% if page.info.points %} ({{ page.info.points }} Points){% endif %}</h2>
     
-    <form id="quizform" action="{{layout.formprocessor | strip}}" method="post" {% if layout.enctype %}enctype="{{ layout.enctype | strip}}"{% endif %}>
+    {% if destination != "" %}
+    <form id="quizform" action="{{ destination | escape }}" method="post" {% if layout.enctype %}enctype="{{ layout.enctype | strip}}"{% endif %}>
     
+    {% endif %}
     <!-- Include page.title for reference -->
     <input type="hidden" name="title" value="{{ page.title }}">
     
@@ -90,13 +101,15 @@ googlerecaptchakey: 6Le01roZAAAAABgEjsfg7AJ0rtq3J172O7FXTS8s
             </div> 
     </div>    
     
-    <div class="g-recaptcha brochure__form__captcha" data-sitekey="{{ layout.googlerecaptchakey | strip }}" data-callback="enableSubmit"></div>
-    
-    <br>
-    {{ layout.formprocessordirections }}<br><br>
-
+    {% if destination != "" %}
+    <div class="g-recaptcha brochure__form__captcha" data-sitekey="{{ layout.googlerecaptchakey | strip }}" data-callback="enableSubmit" data-expired-callback="disableSubmit"></div>
+    <p>{{ layout.formprocessordirections }}</p>
+    <button type="submit" id="quiz-submit" disabled>Submit</button>
     </form>
-    
+    {% else %}
+    <p>{{ layout.submission }}</p>
+    {% endif %}
+
     {{ content }} 
   </div>
 </div>

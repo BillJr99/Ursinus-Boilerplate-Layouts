@@ -3923,6 +3923,8 @@ del _webide_compiled, _webide_student_source
         // -- Register offline service worker --------------------------------
         // Cache-first for the IDE shell, network-first for language runtime
         // bundles. Lives at site root; jekyll copies it as-is.
+        {% assign worker = site.static_files | where: "path", "/service-worker.js" | first %}
+        {% if worker %}
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('{{site.baseurl}}/service-worker.js', { scope: '{{site.baseurl}}/' })
@@ -3931,6 +3933,7 @@ del _webide_compiled, _webide_student_source
             });
         }
 
+        {% endif %}
         // -- Wire the Tests panel after the helpers are defined ------------
         // _initTestsPanel + runAllTests live further down the file (next to
         // checkAnswer); the DOM is ready by the time this runs, and the

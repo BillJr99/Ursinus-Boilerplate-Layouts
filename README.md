@@ -154,9 +154,10 @@ and keeps the boxes intact.
 
 ### Tuning
 
-Widths are layout-level front matter in `textbook.html`: `contentwidth` (the band, default
-`1000px`), `textmeasure` (the prose column, `680px`), `railwidth`, `railgap`, `raildrop` (the width
-below which the margin rail collapses) and `tocfloat` (the width above which the contents float).
+In the front matter of `textbook.html`, `pagemargin` sets the responsive side margins and
+`bandwidth` sets the width available between them. The prose column uses `textmeasure`.
+Set `raildrop` to choose when the margin rail collapses and `tocfloat` to choose when
+the contents move into the margin.
 
 ## First-draft rubrics
 
