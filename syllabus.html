@@ -1024,7 +1024,12 @@ boilerplate:
     <h3>Late Work Policy</h3>
     All assignments are due at 11:59 PM Eastern Time on the date(s) stated on the schedule.  If you have an approved <a href="#accommodations">accommodation</a> for extra time, it moves your due date, and the late penalty counts from that new date.  Late work loses {{ late_penalty }}% of the assignment's points for each {{ late_period }} it is late.  {% if page.info.deliverable_lock_days %}Each assignment closes {{ page.info.deliverable_lock_days }} days after its original due date, or on the last day of class if that comes first.{% else %}Each assignment closes on the last day of class.{% endif %}  Accommodations do not move this closing date.  Canvas shows the closing date as the assignment's "Available until" date.  If you add the course late, work that was due on or before the day you registered is due later: you get twice as many days as had passed when you registered, counted from the first day of the semester.  For example, if you register on the third day of the semester, that work is due on the sixth day.  After that, this policy applies as usual.  No work can be accepted for credit, even with an accommodation, after an assignment closes, after the final class meeting, during final exams week, or after the exam.
     <br /><br />
+    {% assign punctuality = page.info.on_time_participation_points %}
+    {% if punctuality %}
+    On-Time Submissions is part of Participation and accounts for {{ punctuality }}% of your final grade. Each late assignment costs one of those points, so {% if punctuality == 5 %}five{% else %}{{ punctuality }}{% endif %} late assignments use it up. This is separate from the {{ late_penalty }}% per {{ late_period }} that a late assignment loses on its own grade.
+    {% else %}
     Turning work in on time also earns credit of its own.  On-Time Submissions is a grade category worth 10% of your final grade.  Each assignment you turn in late takes 1 percentage point off that category, so ten late assignments use it up.  This is separate from the {{ late_penalty }}% per {{ late_period }} that a late assignment loses on its own grade.
+    {% endif %}
 
 
 
