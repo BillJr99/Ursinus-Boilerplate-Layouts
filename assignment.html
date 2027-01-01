@@ -8,14 +8,13 @@ layout: default-standard
 # whole page in the same reading typography that textbook.html uses, so an
 # assignment and the walkthrough it links to read as one document set.
 #
-# The <style> and <script> blocks below are shared VERBATIM with textbook.html.
-# Jekyll cannot {% include %} from inside a _layouts submodule, so they are
-# duplicated rather than factored out.  Keep them byte-identical; to check:
-#
-#   sed -n '/^<style>$/,/^<\/style>$/p' assignment.html > /tmp/a
-#   sed -n '/^<style>$/,/^<\/style>$/p' textbook.html   > /tmp/b
-#   diff /tmp/a /tmp/b        # and the same for /^<script>$/,/^<\/script>$/
-#
+# The <style> and <script> blocks below were originally shared VERBATIM with
+# textbook.html (Jekyll cannot {% include %} from inside a _layouts submodule,
+# so they are duplicated rather than factored out). They have since diverged:
+# assignment.html carries its own accessibility demotion changes (section h1
+# to h2.section-h plus the matching .tb-flow selectors and TOC depth logic),
+# while textbook.html is unchanged. Do not re-sync the blocks blindly;
+# textbook.html has exactly one h1 and renders correctly as is.
 # The whole body sits inside ONE .tb-flow, so a generated section (the rubric
 # table, the contract lists) is styled exactly like the same construct written
 # by hand in the page body.  .tb-flow is a CSS grid, so every direct child must

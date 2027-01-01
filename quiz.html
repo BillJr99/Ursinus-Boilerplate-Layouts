@@ -73,7 +73,7 @@ function disableSubmit() {
                 {{ question.text }}
                 </div>
                 <div style="display: table-cell; padding:5px; width:50%;">
-                <input type="text" name="{{ question.label | strip }}" style="width: 100%;" />
+                <input type="text" name="{{ question.label | strip }}" aria-label="{{ question.text | strip }}" style="width: 100%;" />
                 </div>
             </div> 
             {% endif %}
@@ -87,7 +87,7 @@ function disableSubmit() {
                 What is your e-mail address?
                 </div>
                 <div style="display: table-cell; padding:5px; width:50%;">
-                <input type="text" name="studentemail" style="width: 100%;" />
+                <input type="text" name="studentemail" aria-label="What is your e-mail address?" style="width: 100%;" />
                 </div>
             </div> 
 
@@ -96,7 +96,7 @@ function disableSubmit() {
                 What is your netid?
                 </div>
                 <div style="display: table-cell; padding:5px; width:50%;">
-                <input type="text" id="studentnetid" name="studentnetid" style="width: 100%;" />          
+                <input type="text" id="studentnetid" name="studentnetid" aria-label="What is your netid?" style="width: 100%;" />
                 </div>
             </div> 
     </div>    

@@ -7266,7 +7266,7 @@ del _webide_compiled, _webide_student_source
                 const name = rel.split('/').pop();
                 const safeRel = rel.replace(/\\/g,'\\\\').replace(/"/g,'\\"');
                 return `<div class="gh-stage-row">` +
-                    `<input type="checkbox" ${checked} onchange="ghToggleStage('${safeRel}',this.checked)">` +
+                    `<input type="checkbox" ${checked} aria-label="Stage ${rel}" onchange="ghToggleStage('${safeRel}',this.checked)">` +
                     `<span class="gh-stage-name" title="${rel}">${rel}</span>` +
                     `</div>`;
             }).join('');
