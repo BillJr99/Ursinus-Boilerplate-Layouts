@@ -73,7 +73,7 @@ function disableSubmit() {
                 {{ question.text }}
                 </div>
                 <div style="display: table-cell; padding:5px; width:50%;">
-                <input type="text" name="{{ question.label | strip }}" aria-label="{{ question.text | strip }}" style="width: 100%;" />
+                <input type="text" name="{{ question.label | strip }}" aria-label="{{ question.text | strip_html | strip | escape }}" style="width: 100%;" />
                 </div>
             </div> 
             {% endif %}
