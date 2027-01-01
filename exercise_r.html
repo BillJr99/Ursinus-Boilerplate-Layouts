@@ -212,7 +212,7 @@ h2.section-h { font-size: 36px; background: none; padding-bottom: 0; }
                         <div>
                             <div id="files-bar">
                                 <button id="upload-file" onclick="document.getElementById('input-upload').click();" style="flex: 1">Upload File</button>
-                                <input id="input-upload" type="file" onchange="FSTree.uploadFile(this);" style="display: none"/>
+                                <input id="input-upload" type="file" aria-label="Upload file" onchange="FSTree.uploadFile(this);" style="display: none"/>
                                 <button id="download-file" disabled style="flex: 1">Download File</button>
                             </div>
                         </div>
