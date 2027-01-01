@@ -182,6 +182,11 @@ html, body {
 }
 .info-panel-content h2 { font-size: 13px; color: #9cdcfe; margin: 0 0 8px; }
 .info-panel-content h3 { font-size: 12px; color: #ce9178; margin: 12px 0 4px; }
+
+/* a11y single-h1: the demoted section h2 keeps the exact look of the old h3
+   (slate's h2 underline and 10px bottom padding are suppressed). */
+.info-panel-content h2.section-h { font-size: 12px; color: #ce9178; margin: 12px 0 4px; background: none; padding-bottom: 0; }
+body[data-theme="light"] .info-panel-content h2.section-h { color: #b35900; }
 .info-panel-content ol, .info-panel-content ul { padding-left: 18px; margin: 4px 0; }
 .info-panel-content li { margin: 3px 0; }
 .info-panel-content a { color: #9cdcfe; }
@@ -933,6 +938,13 @@ body[data-theme="light"] #ide-shortcuts-header { border-bottom-color: #ddd; }
     letter-spacing: 1px; color: #9cdcfe;
 }
 body[data-theme="light"] .shortcut-section h4 { color: #006bb3; }
+
+/* a11y single-h1: the demoted section h3 keeps the exact look of the old h4. */
+.shortcut-section h3.section-h {
+    margin: 4px 0 6px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; color: #9cdcfe;
+}
+body[data-theme="light"] .shortcut-section h3.section-h { color: #006bb3; }
 .shortcut-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 4px 0; font-size: 13px;
@@ -1030,6 +1042,8 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
 
 <!-- ACCESSIBILITY: Skip-to-content link (WCAG 2.4.1) -->
 <a class="skip-link" href="#ide-editor-area">Skip to editor</a>
+
+<h1 class="page__title sr-only">{{ page.title }}{% if page.info.points %} ({{page.info.points}} Points){% endif %}</h1>
 
 <div id="vscode-ide" role="application" aria-label="{{ page.title | default: 'Exercise' }} — Ursinus WebIDE">
 
@@ -1275,12 +1289,12 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
           </nav>
           {% endif %}
           {% if page.info.goals %}
-          <h3>Goals</h3>
+          <h2 class="section-h">Goals</h2>
           <ol>{% for goal in page.info.goals %}<li>{{goal}}</li>{% endfor %}</ol>
           <hr class="info-divider">
           {% endif %}
           {% if page.info.instructions %}
-          <h3>Instructions</h3>
+          <h2 class="section-h">Instructions</h2>
           {{ page.info.instructions }}
           <hr class="info-divider">
           {% endif %}
@@ -1288,7 +1302,7 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
           <!-- Hint ladder — populated by JS as the student accrues failed runs.
                Lives in the info panel so it stays visible while they work. -->
           <div id="hint-ladder" hidden>
-            <h3>Hints</h3>
+            <h2 class="section-h">Hints</h2>
             <div id="hint-ladder-list" style="font-size:11px;"></div>
           </div>
           {{ content }}
@@ -1586,7 +1600,7 @@ fact(4);   // now the tape shows fact(4) → fact(3) → fact(2) → fact(1)</pr
     </div>
     <div id="ide-shortcuts-body">
       <div class="shortcut-section">
-        <h4>Editing &amp; Files</h4>
+        <h3 class="section-h">Editing &amp; Files</h3>
         <div class="shortcut-row"><span>Save current file</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>S</kbd></span></div>
         <div class="shortcut-row"><span>Run code</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></div>
         <div class="shortcut-row"><span>Save and Run</span><span class="shortcut-keys"><kbd>F5</kbd></span></div>
@@ -1595,7 +1609,7 @@ fact(4);   // now the tape shows fact(4) → fact(3) → fact(2) → fact(1)</pr
         <div class="shortcut-row"><span>Toggle word wrap</span><span class="shortcut-keys"><kbd>Alt</kbd><kbd>Z</kbd></span></div>
       </div>
       <div class="shortcut-section">
-        <h4>View</h4>
+        <h3 class="section-h">View</h3>
         <div class="shortcut-row"><span>Toggle sidebar</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>B</kbd></span></div>
         <div class="shortcut-row"><span>Toggle terminal panel</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>`</kbd></span></div>
         <div class="shortcut-row"><span>Focus Explorer</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>E</kbd></span></div>
@@ -1604,12 +1618,12 @@ fact(4);   // now the tape shows fact(4) → fact(3) → fact(2) → fact(1)</pr
         <div class="shortcut-row"><span>Focus Suggestions tab</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></span></div>
       </div>
       <div class="shortcut-section">
-        <h4>Editor Font</h4>
+        <h3 class="section-h">Editor Font</h3>
         <div class="shortcut-row"><span>Increase font size</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>=</kbd></span></div>
         <div class="shortcut-row"><span>Decrease font size</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>-</kbd></span></div>
       </div>
       <div class="shortcut-section">
-        <h4>Help</h4>
+        <h3 class="section-h">Help</h3>
         <div class="shortcut-row"><span>Show this dialog</span><span class="shortcut-keys"><kbd>?</kbd></span></div>
         <div class="shortcut-row"><span>Close any dialog</span><span class="shortcut-keys"><kbd>Esc</kbd></span></div>
       </div>
@@ -7252,7 +7266,7 @@ del _webide_compiled, _webide_student_source
                 const name = rel.split('/').pop();
                 const safeRel = rel.replace(/\\/g,'\\\\').replace(/"/g,'\\"');
                 return `<div class="gh-stage-row">` +
-                    `<input type="checkbox" ${checked} onchange="ghToggleStage('${safeRel}',this.checked)">` +
+                    `<input type="checkbox" ${checked} aria-label="Stage ${rel}" onchange="ghToggleStage('${safeRel}',this.checked)">` +
                     `<span class="gh-stage-name" title="${rel}">${rel}</span>` +
                     `</div>`;
             }).join('');

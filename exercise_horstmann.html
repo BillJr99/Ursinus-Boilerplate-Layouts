@@ -18,6 +18,7 @@ layout: default-horstmann
 .image_on, #home:hover .image_off{
    display:block
 }
+h2.section-h { font-size: 2em; margin: 0.67em 0; }
 </style>
 
 <!--<div id="main" role="main">-->
@@ -38,7 +39,7 @@ layout: default-horstmann
         {% endif %}
         
         {% if page.info.goals %}
-        <h1>Exercise Goals</h1>
+        <h2 class="section-h">Exercise Goals</h2>
         The goals of this exercise are:
         <ol>
         {% for goal in page.info.goals %}

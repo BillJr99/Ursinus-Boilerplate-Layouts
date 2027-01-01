@@ -172,6 +172,12 @@ boilerplate:
 
 
 
+<style>
+h2.section-h { font-size: 36px; background: none; padding-bottom: 0; }
+@media screen and (max-width: 480px) { h2.section-h { font-size: 28px; } }
+@media screen and (max-width: 320px) { h2.section-h { font-size: 24px; } }
+</style>
+
 <div id="main" role="main">
   <div class="archive">
     <h1 class="page__title">{{ page.title }}</h1>
@@ -1093,7 +1099,7 @@ boilerplate:
     
     
     <a name="mainbody"></a>
-    <h1>Course Details</h1>
+    <h2 class="section-h">Course Details</h2>
     {{ content }} 
     {% if page.additional_links %}
     {% for category in page.additional_links %}

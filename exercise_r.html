@@ -128,6 +128,9 @@ body {
         max-width: 80vw;
     }
 }
+h2.section-h { font-size: 36px; background: none; padding-bottom: 0; }
+@media screen and (max-width: 480px) { h2.section-h { font-size: 28px; } }
+@media screen and (max-width: 320px) { h2.section-h { font-size: 24px; } }
 </style>
     
 <script src="{{site.baseurl}}/assets/js/ace.js" type="text/javascript" charset="utf-8"></script>
@@ -151,7 +154,7 @@ body {
         {% endif %}
         
         {% if page.info.goals %}
-        <h1>Exercise Goals</h1>
+        <h2 class="section-h">Exercise Goals</h2>
         The goals of this exercise are:
         <ol>
         {% for goal in page.info.goals %}
@@ -172,9 +175,7 @@ body {
         
         <table>
             <tr>
-                <td>
-                    Netid
-                </td>
+                <th style="text-align:left"><label for="studentnetid">Netid</label></th>
                 <td>
                     <input type="text" id="studentnetid" name="studentnetid" onchange="if(document.getElementById('studentnetid').value.length > 0) document.getElementById('runbutton').disabled = false; else document.getElementById('runbutton').disabled = true;">
                 </td>
@@ -211,7 +212,7 @@ body {
                         <div>
                             <div id="files-bar">
                                 <button id="upload-file" onclick="document.getElementById('input-upload').click();" style="flex: 1">Upload File</button>
-                                <input id="input-upload" type="file" onchange="FSTree.uploadFile(this);" style="display: none"/>
+                                <input id="input-upload" type="file" aria-label="Upload file" onchange="FSTree.uploadFile(this);" style="display: none"/>
                                 <button id="download-file" disabled style="flex: 1">Download File</button>
                             </div>
                         </div>

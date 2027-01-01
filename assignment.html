@@ -8,14 +8,13 @@ layout: default-standard
 # whole page in the same reading typography that textbook.html uses, so an
 # assignment and the walkthrough it links to read as one document set.
 #
-# The <style> and <script> blocks below are shared VERBATIM with textbook.html.
-# Jekyll cannot {% include %} from inside a _layouts submodule, so they are
-# duplicated rather than factored out.  Keep them byte-identical; to check:
-#
-#   sed -n '/^<style>$/,/^<\/style>$/p' assignment.html > /tmp/a
-#   sed -n '/^<style>$/,/^<\/style>$/p' textbook.html   > /tmp/b
-#   diff /tmp/a /tmp/b        # and the same for /^<script>$/,/^<\/script>$/
-#
+# The <style> and <script> blocks below were originally shared VERBATIM with
+# textbook.html (Jekyll cannot {% include %} from inside a _layouts submodule,
+# so they are duplicated rather than factored out). They have since diverged:
+# assignment.html carries its own accessibility demotion changes (section h1
+# to h2.section-h plus the matching .tb-flow selectors and TOC depth logic),
+# while textbook.html is unchanged. Do not re-sync the blocks blindly;
+# textbook.html has exactly one h1 and renders correctly as is.
 # The whole body sits inside ONE .tb-flow, so a generated section (the rubric
 # table, the contract lists) is styled exactly like the same construct written
 # by hand in the page body.  .tb-flow is a CSS grid, so every direct child must
@@ -151,11 +150,11 @@ styleguide: "https://www.billmongan.com/Ursinus-CS173/Style-Guide"
 .tb-flow h3 { font-size: 1.22em; font-weight: 600; margin: 1.9em 0 .5em; }
 .tb-flow h4 { font-size: 1.02em; font-weight: 600; margin: 1.6em 0 .4em; color: var(--tb-ink); }
 
-/* A layout that emits its own sections as h1 -- assignment.html does, one level
-   above the h2 the page body uses -- has no .tb-opener to separate the page
-   title from the first of them, and Slate leaves both at a 10px margin with no
-   rule, so a 36px section heading ends up with LESS space around it than the
-   26px body heading below it.  These are child selectors on purpose: in
+/* A layout that emits its own sections as h2.section-h (demoted from h1 so the
+   page has a single h1) -- assignment.html does -- has no .tb-opener to separate
+   the page title from the first of them, and Slate leaves both at a 10px margin
+   with no rule, so a 36px section heading ends up with LESS space around it than
+   the 26px body heading below it.  These are child selectors on purpose: in
    textbook.html the title sits inside .tb-opener, which already draws the rule,
    so a chapter page is untouched. */
 .tb-flow > .page__title {
@@ -166,16 +165,18 @@ styleguide: "https://www.billmongan.com/Ursinus-CS173/Style-Guide"
   padding-bottom: .45em;
   border-bottom: 2px solid var(--tb-ink-strong);
 }
-.tb-flow > h1:not(.page__title) {
+.tb-flow > h2.section-h {
   font-size: 2em;
   font-weight: 600;
   margin: 2.6em 0 .75em;
   padding-bottom: .3em;
   border-bottom: 2px solid var(--tb-rule-strong);
+  background: none;
+  counter-reset: none;
 }
 /* The title already ends in a rule, so the first section under it does not need
    the full inter-section gap on top of that. */
-.tb-flow > .page__title + h1 { margin-top: 1.25em; }
+.tb-flow > .page__title + h2.section-h { margin-top: 1.25em; }
 /* When a contents card follows the title instead, it should not sit flush against
    the title's rule, and its own bottom margin would otherwise stack with the first
    section's top margin into a gap three times the one above it. */
@@ -197,6 +198,10 @@ styleguide: "https://www.billmongan.com/Ursinus-CS173/Style-Guide"
   color: var(--tb-ink-faint);
   font-weight: 400;
 }
+
+/* Demoted section headings (h2.section-h) were h1: they never carried automatic
+   numbers and never reset the h3 counter. */
+.tb-numbered .tb-flow > h2.section-h::before { content: none; counter-increment: none; }
 
 /* Opening paragraph drop cap: {: .tb-lede} */
 .tb-flow .tb-lede { font-size: 1.1em; color: var(--tb-ink); }
@@ -220,6 +225,10 @@ styleguide: "https://www.billmongan.com/Ursinus-CS173/Style-Guide"
   font-weight: 400;
 }
 h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
+/* Section headings were h1, whose anchors stayed hidden on hover (only :focus
+   revealed them); keep that exact behavior on the demoted h2.section-h. */
+h2.section-h:hover .tb-anchor { opacity: 0; }
+h2.section-h .tb-anchor:focus { opacity: 1; }
 .tb-flow :target { animation: tb-flash 1.6s ease-out; }
 @keyframes tb-flash { from { background: #fdf3d3; } to { background: transparent; } }
 
@@ -679,9 +688,10 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
 }
 /* Indent by DEPTH rather than by tag, because the two layouts start at different
    levels: a chapter page's sections are h2, an assignment's generated sections
-   (Purpose, Tasks, Submission, Rubric) are h1 with the body's h2 beneath them.
-   Depth is measured from the shallowest heading actually on the page, so a
-   chapter's h2/h3 and an assignment's h1/h2/h3 both read as top level and below. */
+   (Purpose, Tasks, Submission, Rubric) are h2.section-h counted as level 1, with
+   the body's h2/h3 beneath them.  Depth is measured from the shallowest heading
+   actually on the page, so a chapter's h2/h3 and an assignment's section-h/h2/h3
+   both read as top level and below. */
 .tb-toc .tb-toc-d1 a { padding-left: 26px; font-size: .82em; color: var(--tb-ink-faint); }
 .tb-toc .tb-toc-d2 a { padding-left: 40px; font-size: .78em; color: var(--tb-ink-faint); }
 
@@ -829,7 +839,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
 
     {% comment %} ---- Contents, under the title so the page still opens with its
     own name.  The script builds it from the headings in the flow, which on an
-    assignment means the generated h1 sections (Purpose, Tasks, Submission,
+    assignment means the generated h2.section-h sections (Purpose, Tasks, Submission,
     Rubric) plus the h2/h3 of the page body.  Opt out per page with
     `contents: false`, the same flag textbook.html uses. ---- {% endcomment %}
     {% unless page.info.contents == false %}
@@ -848,17 +858,17 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     heading; when it is not, the Purpose section renders exactly as before, so pages that
     do not opt in are byte-identical. {% endcomment %}
     {% if page.info.tilt %}
-    <h1>Purpose, Task, and Criteria</h1>
+    <h2 class="section-h">Purpose, Task, and Criteria</h2>
     {% if page.info.purpose %}<p><strong>Purpose:</strong> {{ page.info.purpose }}</p>{% endif %}
     {% if page.info.tilt.task %}<p><strong>Task:</strong> {{ page.info.tilt.task }}</p>{% endif %}
     {% if page.info.tilt.criteria %}<p><strong>Criteria:</strong> {{ page.info.tilt.criteria }}</p>{% endif %}
     {% else %}{% if page.info.purpose %}
-    <h1>Purpose</h1>
+    <h2 class="section-h">Purpose</h2>
     <p>{{ page.info.purpose }}</p>
     {% endif %}{% endif %}
 
     {% if page.info.goals %}
-    <h1>Assignment Goals</h1>
+    <h2 class="section-h">Assignment Goals</h2>
     <p>The goals of this assignment are:</p>
     <ol>
     {% for goal in page.info.goals %}
@@ -868,7 +878,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     {% endif %}
 
     {% if page.info.concepts %}
-    <h1>Concepts</h1>
+    <h2 class="section-h">Concepts</h2>
     <p>The key concepts to be developed include:</p>
     <ol>
     {% for concept in page.info.concepts %}
@@ -878,7 +888,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     {% endif %}
 
     {% if page.info.tasks %}
-    <h1>Tasks</h1>
+    <h2 class="section-h">Tasks</h2>
     <p>Your tasks in this assignment are to:</p>
     <ol>
     {% for task in page.info.tasks %}
@@ -888,7 +898,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     {% endif %}
 
     {% if page.info.readings %}
-    <h1>Background Reading and References</h1>
+    <h2 class="section-h">Background Reading and References</h2>
     <p>Please refer to the following readings and examples offering templates to help get you started:</p>
     <ul>
     {% for reading in page.info.readings %}
@@ -905,7 +915,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     </ul>
     {% endif %}
 
-    <h1>The Assignment</h1>
+    <h2 class="section-h">The Assignment</h2>
     {% if page.info.githubclassroom and page.info.githubclassroom.clonelink %}
     <p>If (and only if) you are using GitHub to submit, you can clone this assignment from GitHub Classroom at <a href="{{ page.info.githubclassroom.clonelink }}">{{ page.info.githubclassroom.clonelink }}</a>.  Otherwise, you may skip this step!</p>
     {% endif %}
@@ -913,7 +923,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     {{ content }}
 
     {% if page.info.questions %}
-    <h1>Design Questions to Help You Begin</h1>
+    <h2 class="section-h">Design Questions to Help You Begin</h2>
     <p>Please answer the following questions in your README file before you begin writing your program.</p>
     <ol>
     {% for question in page.info.questions %}
@@ -922,7 +932,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     </ol>
     {% endif %}
 
-    <h1>Submission</h1>
+    <h2 class="section-h">Submission</h2>
     {% if page.info.submission %}
     <p>{{ page.info.submission }}</p>
     {% else %}
@@ -952,7 +962,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     same. info.first_draft.rubric holds the rows (description, one, two, three). The final rubric
     below carries a row for how the student used the first-draft feedback. {% endcomment %}
     {% if page.info.first_draft.rubric %}
-    <h1>First Draft Rubric</h1>
+    <h2 class="section-h">First Draft Rubric</h2>
     {% if page.info.first_draft.description %}<p>{{ page.info.first_draft.description }}</p>{% endif %}
     <table class="tb-full">
     <thead>
@@ -977,7 +987,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     {% endif %}
 
     {% if page.info.rubric %}
-    <h1>Assignment Rubric</h1>
+    <h2 class="section-h">Assignment Rubric</h2>
     <table class="tb-full">
     <thead>
       <tr>
@@ -1004,7 +1014,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
 
     {% if page.info.contract %}
     {% if page.info.contract.a or page.info.contract.b or page.info.contract.c or page.info.contract.d %}
-    <h1>Contract Grading</h1>
+    <h2 class="section-h">Contract Grading</h2>
 
     {% if page.info.contract.a %}
     <h2>To Receive an A</h2>
@@ -1265,12 +1275,16 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
 
   // -- 3. Heading ids and hover anchors --------------------------------------
   var used = Object.create(null);
-  // h1 is collected too: a chapter page has none inside the flow, but an
-  // assignment's generated sections are h1 and belong in its contents.
+  // Section headings are h2.section-h (demoted from h1 so the page has a single
+  // h1); headingLevel() counts them as level 1 so the contents indentation and
+  // top-level detection match the old h1 layout exactly.
   var headings = flow.querySelectorAll("h1:not(.page__title), h2, h3");
+  var headingLevel = function (h) {
+    return h.classList.contains("section-h") ? 1 : parseInt(h.tagName.charAt(1), 10);
+  };
   var topLevel = 6;
   Array.prototype.forEach.call(headings, function (h) {
-    topLevel = Math.min(topLevel, parseInt(h.tagName.charAt(1), 10));
+    topLevel = Math.min(topLevel, headingLevel(h));
   });
   Array.prototype.forEach.call(headings, function (h) {
     if (!h.id) {
@@ -1296,7 +1310,7 @@ h2:hover .tb-anchor, h3:hover .tb-anchor, .tb-anchor:focus { opacity: 1; }
     var list = toc.querySelector("ol");
     Array.prototype.forEach.call(headings, function (h) {
       var li = document.createElement("li");
-      var depth = Math.min(2, parseInt(h.tagName.charAt(1), 10) - topLevel);
+      var depth = Math.min(2, headingLevel(h) - topLevel);
       if (depth > 0) { li.className = "tb-toc-d" + depth; }
       var a = document.createElement("a");
       a.href = "#" + h.id;
