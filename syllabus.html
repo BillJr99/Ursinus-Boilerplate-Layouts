@@ -213,10 +213,11 @@ boilerplate:
     {% endif %}
     
     {% if page.info.credit_hours %}
-    <li><strong>Credit Hours:</strong> {{ page.info.credit_hours }}</li>
+    <li><strong>Credit Hours:</strong> {{ page.info.credit_hours }}
     <ul>
     <li><a href="{{layout.boilerplate.links.credithours}}">Credit Hours</a> include "contact time" in the classroom and outside course work.  It is expected that the sum of classroom time and outside course work time should add up to three times the listed credit hours per week.</li>
     </ul>
+    </li>
     {% endif %}  
 
     {% if page.info.designation %}
@@ -281,7 +282,7 @@ boilerplate:
     
     
     {% if page.info.zoom %}
-    <li><strong>Zoom Link for Class Sessions (see <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a> for password, and class recordings can be found on {{ page.info.zoom.zoomrecordings }}):</strong></li> 
+    <li><strong>Zoom Link for Class Sessions (see <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a> for password, and class recordings can be found on {{ page.info.zoom.zoomrecordings }}):</strong> 
     <ul>    
     {% for i in (0..page.info.zoom.links.size) %}
     {% if i < page.info.zoom.size %}
@@ -289,6 +290,7 @@ boilerplate:
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     
     
@@ -296,7 +298,7 @@ boilerplate:
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
     {% if page.info.midtermexam[i].mdate != "TBD" %}
-    <li><strong>Midterm Exam:</strong></li>
+    <li><strong>Midterm Exam:</strong>
     {% break %}
     {% endif %}
     {% endif %}
@@ -310,13 +312,14 @@ boilerplate:
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     
     {% if page.info.finalexam and page.info.course_sections %}
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
     {% if page.info.finalexam[i].fdate != "TBD" %}    
-    <li><strong>Final Exam:</strong></li>
+    <li><strong>Final Exam:</strong>
     {% break %}
     {% endif %}
     {% endif %}
@@ -330,6 +333,7 @@ boilerplate:
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
     {% endif %}     
 
 
