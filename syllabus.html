@@ -265,19 +265,21 @@ boilerplate:
     {% endif %}
     
     {% if page.info.class_meets_locations and page.info.course_sections %}
-    <li><strong>Class Meeting Locations and Times:</strong></li>  
+    <li><strong>Class Meeting Locations and Times:</strong>
     <ul>
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
-    <li><strong>Section {{ page.info.course_sections[i].section }}:</strong></li>
+    <li><strong>Section {{ page.info.course_sections[i].section }}:</strong>
     <ul>
     {% for meeting in page.info.class_meets_locations[i].section %}
     <li><script language="JavaScript">document.write(getFullDay("{{meeting.day}}"));</script>s from {{meeting.starttime}} to {{meeting.endtime}} in {{meeting.place}}</li>
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     
     
