@@ -275,6 +275,7 @@ audio { width: 100%; min-height: 32px; }
     display: flex; align-items: center; height: 35px; background: #252526;
     border-bottom: 1px solid #1e1e1e; flex-shrink: 0; padding: 0 4px;
 }
+#bottom-tabs-bar > [role="tablist"] { display: flex; align-items: center; height: 100%; }
 .bottom-tab {
     padding: 0 12px; height: 100%; display: flex; align-items: center;
     cursor: pointer; color: #888; font-size: 11px; font-weight: 600;
@@ -988,7 +989,7 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
 <script src="{{site.baseurl}}/assets/js/jstree.min.js"></script>
 <script type="text/javascript" src="{{site.baseurl}}/assets/js/processing.min.js"></script>
 <script src="{{site.baseurl}}/assets/js/polyfill.min.js?features=es6"></script>
-<script id="MathJax-script" async src="{{site.baseurl}}/assets/js/mathjax/tex-mml-chtml.js"></script>
+<script async src="{{site.baseurl}}/assets/js/mathjax/tex-mml-chtml.js"></script>
 <script src="{{site.baseurl}}/assets/js/skel.min.js"></script>
 <script src="{{site.baseurl}}/assets/js/util.js"></script>
 <script src="{{site.baseurl}}/assets/js/main.js"></script>
@@ -1270,8 +1271,8 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
         <div class="info-panel-content">
           {% if page.info.prev or page.info.next %}
           <nav class="nav-btns" aria-label="Exercise navigation">
-            {% if page.info.prev %}<a class="nav-btn" href="{{ page.info.prev }}" aria-label="Previous exercise">← Prev</a>{% endif %}
-            {% if page.info.next %}<a class="nav-btn" href="{{ page.info.next }}" aria-label="Next exercise">Next →</a>{% endif %}
+            {% if page.info.prev %}<a class="nav-btn" href="{{ page.info.prev }}" aria-label="Previous exercise: Prev">← Prev</a>{% endif %}
+            {% if page.info.next %}<a class="nav-btn" href="{{ page.info.next }}" aria-label="Next exercise: Next">Next →</a>{% endif %}
           </nav>
           {% endif %}
           {% if page.info.goals %}
@@ -1355,7 +1356,8 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
 
       <!-- Bottom panel: Terminal + Output -->
       <div id="ide-bottom-panel" role="region" aria-label="Output panels">
-        <div id="bottom-tabs-bar" role="tablist" aria-label="Output panel tabs">
+        <div id="bottom-tabs-bar">
+          <div role="tablist" aria-label="Output panel tabs">
           <button class="bottom-tab active" id="btab-terminal"
                   role="tab" aria-selected="true" aria-controls="terminal-panel" tabindex="0"
                   onclick="switchBottomTab('terminal')">Terminal</button>
@@ -1372,6 +1374,7 @@ body[data-theme="hc"] .shortcut-keys kbd { background: #000; color: #ffd700; bor
                   role="tab" aria-selected="false" aria-controls="tests-panel" tabindex="-1"
                   onclick="switchBottomTab('tests')">Tests <span id="tests-count" aria-label="test count" style="opacity:0.6;"></span></button>
 
+          </div>
           <div id="bottom-panel-actions">
             <button class="icon-btn" id="clear-console" title="Clear Output" aria-label="Clear output">✕ Clear Output</button>
           </div>
@@ -5452,6 +5455,12 @@ del _webide_compiled, _webide_student_source
                 aceEl.setAttribute('role', 'group');
                 aceEl.setAttribute('aria-label', 'Code editor');
             }
+            // Ace renders into a hidden textarea; label it for screen readers.
+            const aceInput = document.querySelector('#editor-container .ace_text-input');
+            if (aceInput) {
+                aceInput.setAttribute('aria-label', 'Code editor input');
+                aceInput.setAttribute('aria-multiline', 'false');
+            }
 
             ace_editor.session.on('change', function() {
                 // Don't mark as modified if we're programmatically setting the value
@@ -8036,6 +8045,7 @@ del _webide_compiled, _webide_student_source
             sidebarHandle.setAttribute('aria-label', 'Sidebar resize handle. Use Arrow Left/Right to resize, Shift for larger steps.');
             sidebarHandle.setAttribute('aria-orientation', 'vertical');
             sidebarHandle.setAttribute('tabindex', '0');
+            sidebarHandle.setAttribute('aria-valuenow', String(sidebar.offsetWidth));
 
             sidebarHandle.addEventListener('mousedown', e => {
                 sResizing = true; sStartX = e.clientX; sStartW = sidebar.offsetWidth;
@@ -8057,6 +8067,7 @@ del _webide_compiled, _webide_student_source
                     sidebar.style.width = Math.max(80, w - step) + 'px';
                     if (ace_editor) ace_editor.resize();
                 }
+                sidebarHandle.setAttribute('aria-valuenow', String(sidebar.offsetWidth));
             });
 
             // Bottom panel vertical resize
@@ -8068,6 +8079,7 @@ del _webide_compiled, _webide_student_source
             bottomHandle.setAttribute('aria-label', 'Bottom panel resize handle. Use Arrow Up/Down to resize, Shift for larger steps.');
             bottomHandle.setAttribute('aria-orientation', 'horizontal');
             bottomHandle.setAttribute('tabindex', '0');
+            bottomHandle.setAttribute('aria-valuenow', String(bottomPanel.offsetHeight));
 
             bottomHandle.addEventListener('mousedown', e => {
                 bResizing = true; bStartY = e.clientY; bStartH = bottomPanel.offsetHeight;
@@ -8091,6 +8103,7 @@ del _webide_compiled, _webide_student_source
                     if (ace_editor) ace_editor.resize();
                     if (termFitAddon) termFitAddon.fit();
                 }
+                bottomHandle.setAttribute('aria-valuenow', String(bottomPanel.offsetHeight));
             });
 
             document.addEventListener('mousemove', e => {
@@ -8098,12 +8111,14 @@ del _webide_compiled, _webide_student_source
                     const w = Math.max(80, Math.min(600, sStartW + e.clientX - sStartX));
                     sidebar.style.width = w + 'px';
                     if (ace_editor) ace_editor.resize();
+                    sidebarHandle.setAttribute('aria-valuenow', String(w));
                 }
                 if (bResizing) {
                     const h = Math.max(60, Math.min(600, bStartH - (e.clientY - bStartY)));
                     bottomPanel.style.height = h + 'px';
                     if (ace_editor) ace_editor.resize();
                     if (termFitAddon) termFitAddon.fit();
+                    bottomHandle.setAttribute('aria-valuenow', String(h));
                 }
             });
 

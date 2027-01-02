@@ -220,55 +220,47 @@ boilerplate:
     {% endif %}  
 
     {% if page.info.designation %}
-    <li><strong>Course Designation:</strong> {{ page.info.designation }}</li>
-    <br>
+    <li><strong>Course Designation:</strong> {{ page.info.designation }}<br></li>
     {% endif %}
     
     {% if page.permalink %}
-    <li><strong>Course Webpage:</strong> <a href="{{site.baseurl}}">{{site.url}}{{site.baseurl}}</a></li>
-    <br>
+    <li><strong>Course Webpage:</strong> <a href="{{site.baseurl}}">{{site.url}}{{site.baseurl}}</a><br></li>
     {% endif %}
     
     {% if layout.boilerplate.lms.lmslink %}
-    <li><strong>LMS ({{ layout.boilerplate.lms.lmsname }}):</strong> <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a></li>
-    <br>
+    <li><strong>LMS ({{ layout.boilerplate.lms.lmsname }}):</strong> <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a><br></li>
     {% endif %}
     
     {% if page.info.chatlink %}
-    <li><strong>Course Group Chat Link:</strong> <a href="{{page.info.chatlink}}" target="_blank">Join our class chat channel here!</a></li>
-    <br>
+    <li><strong>Course Group Chat Link:</strong> <a href="{{page.info.chatlink}}" target="_blank">Join our class chat channel here!</a><br></li>
     {% endif %}
     
     {% if page.info.jamboard %}
-    <li><strong>Jamboard Link for Class Questions:</strong> <a href="{{page.info.jamboard}}" target="_blank">Join our Jamboard here!</a></li>
-    <br>
+    <li><strong>Jamboard Link for Class Questions:</strong> <a href="{{page.info.jamboard}}" target="_blank">Join our Jamboard here!</a><br></li>
     {% endif %}    
     
     {% if page.info.ical %}
-    <li><strong>Course Calendar:</strong> <a href="{{ page.info.ical }}">Import the course calendar into your favorite calendar app with this link!</a></li><br>
+    <li><strong>Course Calendar:</strong> <a href="{{ page.info.ical }}">Import the course calendar into your favorite calendar app with this link!</a><br></li>
     {% endif %}
     
     {% if page.info.class_notebook %}
-    <li><strong>Class Notebook:</strong> <a href="{{ page.info.class_notebook }}" target="_blank">Access our class notebook here!</a>  If you are unable to access the notebook, please let me know and I will share the document with your account.</li><br>
+    <li><strong>Class Notebook:</strong> <a href="{{ page.info.class_notebook }}" target="_blank">Access our class notebook here!</a>  If you are unable to access the notebook, please let me know and I will share the document with your account.<br></li>
     {% endif %}   
 
     {% if page.info.teamshelproom %}
-    <li><strong>Help Room on Microsoft Teams:</strong> <a href="{{ page.info.teamshelproom }}" target="_blank">Click Here</a> to Go to the Teams Help Room Channel on Microsoft Teams.</li><br>
+    <li><strong>Help Room on Microsoft Teams:</strong> <a href="{{ page.info.teamshelproom }}" target="_blank">Click Here</a> to Go to the Teams Help Room Channel on Microsoft Teams.<br></li>
     {% endif %}      
     
     {% if page.university.semester and page.university.academicyear %}
-    <li><strong>Academic Term:</strong> {{page.university.semester}} {{page.university.academicyear}}</a></li>
-    <br>
+    <li><strong>Academic Term:</strong> {{page.university.semester}} {{page.university.academicyear}}</a><br></li>
     {% endif %}
     
     {% if page.info.course_start_date and page.info.course_end_date %}
-    <li><strong>Term Start and End:</strong> <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_start_date}}")));</script> through <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_end_date}}")));</script> </strong></li>
-    <br>
+    <li><strong>Term Start and End:</strong> <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_start_date}}")));</script> through <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_end_date}}")));</script> </strong><br></li>
     {% endif %}
     
     {% if page.info.course_prerequisites %}
-    <li><strong>Course Prerequisites:</strong> {{page.info.course_prerequisites}}</li>   
-    <br>    
+    <li><strong>Course Prerequisites:</strong> {{page.info.course_prerequisites}}<br></li>
     {% endif %}
     
     {% if page.info.class_meets_locations and page.info.course_sections %}
