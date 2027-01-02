@@ -5459,7 +5459,7 @@ del _webide_compiled, _webide_student_source
             const aceInput = document.querySelector('#editor-container .ace_text-input');
             if (aceInput) {
                 aceInput.setAttribute('aria-label', 'Code editor input');
-                aceInput.setAttribute('aria-multiline', 'false');
+                aceInput.setAttribute('aria-multiline', 'true');
             }
 
             ace_editor.session.on('change', function() {
@@ -7326,14 +7326,14 @@ del _webide_compiled, _webide_student_source
                 const xtermTextarea = termContainer.querySelector('textarea.xterm-helper-textarea');
                 if (xtermTextarea) {
                     xtermTextarea.setAttribute('aria-label', 'Terminal input');
-                    xtermTextarea.setAttribute('aria-multiline', 'false');
+                    xtermTextarea.setAttribute('aria-multiline', 'true');
                 }
                 // Also listen for when xterm finishes rendering to label the textarea
                 const observer = new MutationObserver(() => {
                     const ta = termContainer.querySelector('textarea.xterm-helper-textarea');
                     if (ta && !ta.hasAttribute('aria-label')) {
                         ta.setAttribute('aria-label', 'Terminal input');
-                        ta.setAttribute('aria-multiline', 'false');
+                        ta.setAttribute('aria-multiline', 'true');
                         observer.disconnect();
                     }
                 });
