@@ -219,100 +219,96 @@ h2.section-h { font-size: 36px; background: none; padding-bottom: 0; }
     {% endif %}
     
     {% if page.info.credit_hours %}
-    <li><strong>Credit Hours:</strong> {{ page.info.credit_hours }}</li>
+    <li><strong>Credit Hours:</strong> {{ page.info.credit_hours }}
     <ul>
     <li><a href="{{layout.boilerplate.links.credithours}}">Credit Hours</a> include "contact time" in the classroom and outside course work.  It is expected that the sum of classroom time and outside course work time should add up to three times the listed credit hours per week.</li>
     </ul>
+    </li>
     {% endif %}  
 
     {% if page.info.designation %}
-    <li><strong>Course Designation:</strong> {{ page.info.designation }}</li>
-    <br>
+    <li><strong>Course Designation:</strong> {{ page.info.designation }}<br></li>
     {% endif %}
     
     {% if page.permalink %}
-    <li><strong>Course Webpage:</strong> <a href="{{ '/' | relative_url }}">{{site.url}}{{site.baseurl}}</a></li>
-    <br>
+    <li><strong>Course Webpage:</strong> <a href="{{ '/' | relative_url }}">{{site.url}}{{site.baseurl}}</a><br></li>
     {% endif %}
     
     {% if layout.boilerplate.lms.lmslink %}
-    <li><strong>LMS ({{ layout.boilerplate.lms.lmsname }}):</strong> <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a></li>
-    <br>
+    <li><strong>LMS ({{ layout.boilerplate.lms.lmsname }}):</strong> <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a><br></li>
     {% endif %}
     
     {% if page.info.chatlink %}
-    <li><strong>Course Group Chat Link:</strong> <a href="{{page.info.chatlink}}" target="_blank">Join our class chat channel here!</a></li>
-    <br>
+    <li><strong>Course Group Chat Link:</strong> <a href="{{page.info.chatlink}}" target="_blank">Join our class chat channel here!</a><br></li>
     {% endif %}
     
     {% if page.info.jamboard %}
-    <li><strong>Jamboard Link for Class Questions:</strong> <a href="{{page.info.jamboard}}" target="_blank">Join our Jamboard here!</a></li>
-    <br>
+    <li><strong>Jamboard Link for Class Questions:</strong> <a href="{{page.info.jamboard}}" target="_blank">Join our Jamboard here!</a><br></li>
     {% endif %}    
     
     {% if page.info.ical %}
-    <li><strong>Course Calendar:</strong> <a href="{{ page.info.ical }}">Import the course calendar into your favorite calendar app with this link!</a></li><br>
+    <li><strong>Course Calendar:</strong> <a href="{{ page.info.ical }}">Import the course calendar into your favorite calendar app with this link!</a><br></li>
     {% endif %}
     
     {% if page.info.class_notebook %}
-    <li><strong>Class Notebook:</strong> <a href="{{ page.info.class_notebook }}" target="_blank">Access our class notebook here!</a>  If you are unable to access the notebook, please let me know and I will share the document with your account.</li><br>
+    <li><strong>Class Notebook:</strong> <a href="{{ page.info.class_notebook }}" target="_blank">Access our class notebook here!</a>  If you are unable to access the notebook, please let me know and I will share the document with your account.<br></li>
     {% endif %}   
 
     {% if page.info.teamshelproom %}
-    <li><strong>Help Room on Microsoft Teams:</strong> <a href="{{ page.info.teamshelproom }}" target="_blank">Click Here</a> to Go to the Teams Help Room Channel on Microsoft Teams.</li><br>
+    <li><strong>Help Room on Microsoft Teams:</strong> <a href="{{ page.info.teamshelproom }}" target="_blank">Click Here</a> to Go to the Teams Help Room Channel on Microsoft Teams.<br></li>
     {% endif %}      
     
     {% if page.university.semester and page.university.academicyear %}
-    <li><strong>Academic Term:</strong> {{page.university.semester}} {{page.university.academicyear}}</a></li>
-    <br>
+    <li><strong>Academic Term:</strong> {{page.university.semester}} {{page.university.academicyear}}</a><br></li>
     {% endif %}
     
     {% if page.info.course_start_date and page.info.course_end_date %}
-    <li><strong>Term Start and End:</strong> <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_start_date}}")));</script> through <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_end_date}}")));</script> </strong></li>
-    <br>
+    <li><strong>Term Start and End:</strong> <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_start_date}}")));</script> through <script language="JavaScript">document.write(getDateString(strtodate("{{page.info.course_end_date}}")));</script> </strong><br></li>
     {% endif %}
     
     {% if page.info.course_prerequisites %}
-    <li><strong>Course Prerequisites:</strong> {{page.info.course_prerequisites}}</li>   
-    <br>    
+    <li><strong>Course Prerequisites:</strong> {{page.info.course_prerequisites}}<br></li>
     {% endif %}
     
     {% if page.info.class_meets_locations and page.info.course_sections %}
-    <li><strong>Class Meeting Locations and Times:</strong></li>  
+    <li><strong>Class Meeting Locations and Times:</strong>
     <ul>
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
-    <li><strong>Section {{ page.info.course_sections[i].section }}:</strong></li>
+    <li><strong>Section {{ page.info.course_sections[i].section }}:</strong>
     <ul>
     {% for meeting in page.info.class_meets_locations[i].section %}
     <li><script language="JavaScript">document.write(getFullDay("{{meeting.day}}"));</script>s from {{meeting.starttime}} to {{meeting.endtime}} in {{meeting.place}}</li>
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     
     
     {% if page.info.zoom %}
-    <li><strong>Zoom Link for Class Sessions (see <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a> for password, and class recordings can be found on {{ page.info.zoom.zoomrecordings }}):</strong></li> 
+    <li><strong>Zoom Link for Class Sessions (see <a href="{{ layout.boilerplate.lms.lmslink }}" target="_blank">{{ layout.boilerplate.lms.lmsname }}</a> for password, and class recordings can be found on {{ page.info.zoom.zoomrecordings }}):</strong> 
     <ul>    
     {% for link in page.info.zoom.links %}
     <li><strong>Section {{ page.info.course_sections[forloop.index0].section }} (see <a href="{{ link.section.phonenumberlink }}" target="_blank">Zoom phone number list</a> for dial-in):</strong> <a href="{{ link.section.zoomlink }}" target="_blank">{{ link.section.zoomlink }}</a></li>
     {% endfor %}
     </ul>
+    </li>
     {% endif %}
     
     
     {% if page.info.midtermexam and page.info.course_sections %}
+    {% assign midterm_shown = false %}
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
-    {% if page.info.midtermexam[i].mdate != "TBD" %}
-    <li><strong>Midterm Exam:</strong></li>
-    {% break %}
-    {% endif %}
+    {% if page.info.midtermexam[i].mdate != "TBD" %}{% assign midterm_shown = true %}{% endif %}
     {% endif %}
     {% endfor %}
+    {% if midterm_shown %}
+    <li><strong>Midterm Exam:</strong>
     <ul>
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
@@ -322,17 +318,19 @@ h2.section-h { font-size: 36px; background: none; padding-bottom: 0; }
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
+    {% endif %}
     {% endif %}
     
     {% if page.info.finalexam and page.info.course_sections %}
+    {% assign final_shown = false %}
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
-    {% if page.info.finalexam[i].fdate != "TBD" %}    
-    <li><strong>Final Exam:</strong></li>
-    {% break %}
+    {% if page.info.finalexam[i].fdate != "TBD" %}{% assign final_shown = true %}{% endif %}
     {% endif %}
-    {% endif %}
-    {% endfor %}    
+    {% endfor %}
+    {% if final_shown %}
+    <li><strong>Final Exam:</strong>
     <ul>
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
@@ -342,6 +340,8 @@ h2.section-h { font-size: 36px; background: none; padding-bottom: 0; }
     {% endif %}
     {% endfor %}
     </ul>
+    </li>
+    {% endif %}
     {% endif %}     
 
 

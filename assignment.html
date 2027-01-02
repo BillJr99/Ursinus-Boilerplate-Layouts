@@ -57,7 +57,7 @@ styleguide: "https://www.billmongan.com/Ursinus-CS173/Style-Guide"
 
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?version=4.8.0
 &features=es6"></script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 {% comment %}
   default-standard.html requests Lexend Deca from the legacy v1 Google Fonts API at
@@ -1377,6 +1377,18 @@ h2.section-h .tb-anchor:focus { opacity: 1; }
     t.parentNode.insertBefore(wrap, t);
     wrap.appendChild(t);
   });
+
+  // -- 7b. Let only the regions that really scroll receive keyboard focus -----
+  function markScrollable(el) {
+    var scrolls = el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight;
+    if (scrolls) { el.setAttribute("tabindex", "0"); }
+    else { el.removeAttribute("tabindex"); }
+  }
+  function markScrollables() {
+    Array.prototype.forEach.call(flow.querySelectorAll(".tb-tablewrap, pre"), markScrollable);
+  }
+  markScrollables();
+  window.addEventListener("resize", markScrollables, { passive: true });
 
   // -- 8. Copy buttons on code blocks ----------------------------------------
   Array.prototype.forEach.call(flow.querySelectorAll("pre"), function (pre) {
