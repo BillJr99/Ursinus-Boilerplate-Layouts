@@ -297,14 +297,14 @@ boilerplate:
     
     
     {% if page.info.midtermexam and page.info.course_sections %}
+    {% assign midterm_shown = false %}
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
-    {% if page.info.midtermexam[i].mdate != "TBD" %}
-    <li><strong>Midterm Exam:</strong>
-    {% break %}
-    {% endif %}
+    {% if page.info.midtermexam[i].mdate != "TBD" %}{% assign midterm_shown = true %}{% endif %}
     {% endif %}
     {% endfor %}
+    {% if midterm_shown %}
+    <li><strong>Midterm Exam:</strong>
     <ul>
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
@@ -316,16 +316,17 @@ boilerplate:
     </ul>
     </li>
     {% endif %}
+    {% endif %}
     
     {% if page.info.finalexam and page.info.course_sections %}
+    {% assign final_shown = false %}
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
-    {% if page.info.finalexam[i].fdate != "TBD" %}    
+    {% if page.info.finalexam[i].fdate != "TBD" %}{% assign final_shown = true %}{% endif %}
+    {% endif %}
+    {% endfor %}
+    {% if final_shown %}
     <li><strong>Final Exam:</strong>
-    {% break %}
-    {% endif %}
-    {% endif %}
-    {% endfor %}    
     <ul>
     {% for i in (0..page.info.course_sections.size) %}
     {% if i < page.info.course_sections.size %}
@@ -336,6 +337,7 @@ boilerplate:
     {% endfor %}
     </ul>
     </li>
+    {% endif %}
     {% endif %}     
 
 
